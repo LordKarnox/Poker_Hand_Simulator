@@ -20,7 +20,20 @@ HAND_RANKS = (
     'Straight Flush', 'Four of a Kind', 'Full House', 'Flush', 'Straight',
     'Three of a Kind', 'Two Pair', 'Pair', 'High Card',
 )
+# Chips won for every chip bet. A negative payout loses the bet.
+HAND_PAYOUTS = {
+    'Straight Flush': 50,
+    'Four of a Kind': 25,
+    'Full House': 9,
+    'Flush': 6,
+    'Straight': 4,
+    'Three of a Kind': 3,
+    'Two Pair': 2,
+    'Pair': 1,
+    'High Card': -1,
+}
 HAND_SIZE = 5
+STARTING_CHIPS = 100
 HISTORY_TO_SHOW = 5
 
 deck = []
@@ -29,11 +42,18 @@ for suit in SUITS:
         deck.append(rank + suit)
 
 print("Welcome to the Poker Hand Simulator!")
+player_name = input("What's your name? ").strip().title()
+if not player_name:
+    player_name = 'Player'
+
+chips = STARTING_CHIPS
 rounds_played = 0
+hands_won = 0
 hand_counts = {}
 for hand_rank in HAND_RANKS:
     hand_counts[hand_rank] = 0
 history = []
+print(f"Good luck, {player_name}! You start with {chips} chips.")
 
 active = True
 while active:
@@ -44,6 +64,14 @@ while active:
     choice = input("Choose an option (1-3): ").strip()
 
     if choice == '1':
+        bet = 0
+        while bet < 1 or bet > chips:
+            bet_text = input(f"Place your bet (1-{chips}): ").strip()
+            if bet_text.isdigit():
+                bet = int(bet_text)
+            if bet < 1 or bet > chips:
+                print(f"Please enter a whole number from 1 to {chips}.")
+
         random.shuffle(deck)
         hand = deck[:HAND_SIZE]
         rounds_played += 1
@@ -93,15 +121,36 @@ while active:
         for card in hand:
             hand_text += card + '  '
         print(f"Your hand: {hand_text}")
-        print(f"Result: {hand_rank}")
 
+        winnings = bet * HAND_PAYOUTS[hand_rank]
+        chips += winnings
         hand_counts[hand_rank] += 1
-        history.append(f"Round {rounds_played}: {hand_text}-> {hand_rank}")
+        history.append(f"Round {rounds_played}: {hand_text}-> "
+                       f"{hand_rank} ({winnings} chips)")
+
+        if winnings > 0:
+            hands_won += 1
+            print(f"{hand_rank}! You win {winnings} chips.")
+        else:
+            print(f"{hand_rank}. You lose {bet} chips.")
+        print(f"Chips: {chips}")
+
+        if chips == 0:
+            print("You're out of chips!")
+            play_again = input(f"Play again with {STARTING_CHIPS} "
+                               "chips? (y/n): ").strip().lower()
+            if play_again == 'y':
+                chips = STARTING_CHIPS
+            else:
+                active = False
 
     elif choice == '2':
-        print("\n===== STATS =====")
+        print(f"\n===== STATS FOR {player_name.upper()} =====")
+        print(f"Chips: {chips}")
         print(f"Rounds played: {rounds_played}")
         if rounds_played > 0:
+            win_percent = hands_won / rounds_played * 100
+            print(f"Hands won: {hands_won} ({win_percent:.1f}%)\n")
             for hand_rank, count in hand_counts.items():
                 percent = count / rounds_played * 100
                 print(f"{hand_rank:<16}{count:>5}  ({percent:.1f}%)")
@@ -117,4 +166,5 @@ while active:
     else:
         print("Invalid choice. Please enter 1, 2 or 3.")
 
-print("\nThanks for playing!")
+print(f"\nThanks for playing, {player_name}! "
+      f"You finished with {chips} chips.")
