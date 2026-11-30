@@ -47,12 +47,17 @@ if len(rank_counts) == HAND_SIZE:
     elif values == [2, 3, 4, 5, 14]:
         is_straight = True
 
-if is_flush:
+# Checked from best to worst so each hand gets its top rank.
+if is_straight and is_flush:
+    hand_rank = 'Straight Flush'
+elif match_counts[0] == 4:
+    hand_rank = 'Four of a Kind'
+elif match_counts == [3, 2]:
+    hand_rank = 'Full House'
+elif is_flush:
     hand_rank = 'Flush'
 elif is_straight:
     hand_rank = 'Straight'
-elif match_counts[0] == 4:
-    hand_rank = 'Four of a Kind'
 elif match_counts[0] == 3:
     hand_rank = 'Three of a Kind'
 elif match_counts[:2] == [2, 2]:
