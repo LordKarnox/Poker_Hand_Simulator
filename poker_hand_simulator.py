@@ -16,7 +16,12 @@ RANK_VALUES = {
     '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8,
     '9': 9, '10': 10, 'J': 11, 'Q': 12, 'K': 13, 'A': 14,
 }
+HAND_RANKS = (
+    'Straight Flush', 'Four of a Kind', 'Full House', 'Flush', 'Straight',
+    'Three of a Kind', 'Two Pair', 'Pair', 'High Card',
+)
 HAND_SIZE = 5
+HISTORY_TO_SHOW = 5
 
 deck = []
 for suit in SUITS:
@@ -25,6 +30,10 @@ for suit in SUITS:
 
 print("Welcome to the Poker Hand Simulator!")
 rounds_played = 0
+hand_counts = {}
+for hand_rank in HAND_RANKS:
+    hand_counts[hand_rank] = 0
+history = []
 
 active = True
 while active:
@@ -86,8 +95,21 @@ while active:
         print(f"Your hand: {hand_text}")
         print(f"Result: {hand_rank}")
 
+        hand_counts[hand_rank] += 1
+        history.append(f"Round {rounds_played}: {hand_text}-> {hand_rank}")
+
     elif choice == '2':
-        print(f"\nRounds played: {rounds_played}")
+        print("\n===== STATS =====")
+        print(f"Rounds played: {rounds_played}")
+        if rounds_played > 0:
+            for hand_rank, count in hand_counts.items():
+                percent = count / rounds_played * 100
+                print(f"{hand_rank:<16}{count:>5}  ({percent:.1f}%)")
+            print(f"\nLast {HISTORY_TO_SHOW} hands:")
+            for entry in history[-HISTORY_TO_SHOW:]:
+                print(f"  {entry}")
+        else:
+            print("No hands dealt yet.")
 
     elif choice == '3':
         active = False
