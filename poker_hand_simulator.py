@@ -65,6 +65,7 @@ while active:
     print("4. Quit")
     choice = input("Choose an option (1-4): ").strip()
 
+    # The mode tells the dealing loop below what kind of deal to run.
     mode = ''
     if choice == '1':
         mode = 'play'
@@ -96,9 +97,9 @@ while active:
         print("\n===== SIMULATION MODE =====")
         print("1. Deal N hands")
         print("2. Deal until a chosen hand")
-        sim_choice = input("Choose an option (1-2): ").strip()
+        simulation_choice = input("Choose an option (1-2): ").strip()
 
-        if sim_choice == '1':
+        if simulation_choice == '1':
             mode = 'count'
             hand_goal = 0
             while hand_goal < 1 or hand_goal > SIMULATION_LIMIT:
@@ -109,7 +110,7 @@ while active:
                     print(f"Please enter a number from 1 to "
                           f"{SIMULATION_LIMIT}.")
 
-        elif sim_choice == '2':
+        elif simulation_choice == '2':
             mode = 'until'
             print("Hands to choose from:")
             for hand_rank in HAND_RANKS:
@@ -134,9 +135,9 @@ while active:
 
     if mode:
         hands_dealt = 0
-        sim_counts = {}
+        simulation_counts = {}
         for hand_rank in HAND_RANKS:
-            sim_counts[hand_rank] = 0
+            simulation_counts[hand_rank] = 0
 
         dealing = True
         while dealing:
@@ -188,7 +189,7 @@ while active:
             if mode == 'play':
                 dealing = False
             elif mode == 'count':
-                sim_counts[hand_rank] += 1
+                simulation_counts[hand_rank] += 1
                 if hands_dealt == hand_goal:
                     dealing = False
             elif mode == 'until':
@@ -228,7 +229,7 @@ while active:
 
         elif mode == 'count':
             print(f"\nResults from {hand_goal} hands:")
-            for hand_rank, count in sim_counts.items():
+            for hand_rank, count in simulation_counts.items():
                 percent = count / hand_goal * 100
                 print(f"{hand_rank:<16}{count:>8}  ({percent:.3f}%)")
 
