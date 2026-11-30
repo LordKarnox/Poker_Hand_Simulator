@@ -23,52 +23,76 @@ for suit in SUITS:
     for rank in RANKS:
         deck.append(rank + suit)
 
-random.shuffle(deck)
-hand = deck[:HAND_SIZE]
+print("Welcome to the Poker Hand Simulator!")
+rounds_played = 0
 
-rank_counts = {}
-suit_counts = {}
-values = []
-for card in hand:
-    rank = card[:-1]
-    suit = card[-1]
-    rank_counts[rank] = rank_counts.get(rank, 0) + 1
-    suit_counts[suit] = suit_counts.get(suit, 0) + 1
-    values.append(RANK_VALUES[rank])
-values.sort()
-match_counts = sorted(rank_counts.values(), reverse=True)
+active = True
+while active:
+    print("\n===== MAIN MENU =====")
+    print("1. Deal a hand")
+    print("2. View stats")
+    print("3. Quit")
+    choice = input("Choose an option (1-3): ").strip()
 
-is_flush = len(suit_counts) == 1
-is_straight = False
-if len(rank_counts) == HAND_SIZE:
-    if values[-1] - values[0] == HAND_SIZE - 1:
-        is_straight = True
-    # The ace also counts low, so A-2-3-4-5 is a straight.
-    elif values == [2, 3, 4, 5, 14]:
-        is_straight = True
+    if choice == '1':
+        random.shuffle(deck)
+        hand = deck[:HAND_SIZE]
+        rounds_played += 1
 
-# Checked from best to worst so each hand gets its top rank.
-if is_straight and is_flush:
-    hand_rank = 'Straight Flush'
-elif match_counts[0] == 4:
-    hand_rank = 'Four of a Kind'
-elif match_counts == [3, 2]:
-    hand_rank = 'Full House'
-elif is_flush:
-    hand_rank = 'Flush'
-elif is_straight:
-    hand_rank = 'Straight'
-elif match_counts[0] == 3:
-    hand_rank = 'Three of a Kind'
-elif match_counts[:2] == [2, 2]:
-    hand_rank = 'Two Pair'
-elif match_counts[0] == 2:
-    hand_rank = 'Pair'
-else:
-    hand_rank = 'High Card'
+        rank_counts = {}
+        suit_counts = {}
+        values = []
+        for card in hand:
+            rank = card[:-1]
+            suit = card[-1]
+            rank_counts[rank] = rank_counts.get(rank, 0) + 1
+            suit_counts[suit] = suit_counts.get(suit, 0) + 1
+            values.append(RANK_VALUES[rank])
+        values.sort()
+        match_counts = sorted(rank_counts.values(), reverse=True)
 
-hand_text = ''
-for card in hand:
-    hand_text += card + '  '
-print(f"Your hand: {hand_text}")
-print(f"Result: {hand_rank}")
+        is_flush = len(suit_counts) == 1
+        is_straight = False
+        if len(rank_counts) == HAND_SIZE:
+            if values[-1] - values[0] == HAND_SIZE - 1:
+                is_straight = True
+            # The ace also counts low, so A-2-3-4-5 is a straight.
+            elif values == [2, 3, 4, 5, 14]:
+                is_straight = True
+
+        # Checked from best to worst so each hand gets its top rank.
+        if is_straight and is_flush:
+            hand_rank = 'Straight Flush'
+        elif match_counts[0] == 4:
+            hand_rank = 'Four of a Kind'
+        elif match_counts == [3, 2]:
+            hand_rank = 'Full House'
+        elif is_flush:
+            hand_rank = 'Flush'
+        elif is_straight:
+            hand_rank = 'Straight'
+        elif match_counts[0] == 3:
+            hand_rank = 'Three of a Kind'
+        elif match_counts[:2] == [2, 2]:
+            hand_rank = 'Two Pair'
+        elif match_counts[0] == 2:
+            hand_rank = 'Pair'
+        else:
+            hand_rank = 'High Card'
+
+        hand_text = ''
+        for card in hand:
+            hand_text += card + '  '
+        print(f"Your hand: {hand_text}")
+        print(f"Result: {hand_rank}")
+
+    elif choice == '2':
+        print(f"\nRounds played: {rounds_played}")
+
+    elif choice == '3':
+        active = False
+
+    else:
+        print("Invalid choice. Please enter 1, 2 or 3.")
+
+print("\nThanks for playing!")
