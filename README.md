@@ -1,8 +1,8 @@
 # Poker Hand Simulator
 
-**Video demo:** [Watch on YouTube](YOUTUBE_LINK_HERE)
+**Video demo:** [Watch on YouTube](YOUTUBE_LINK_HERE) · [Download the video](media/demo_video.mp4)
 
-**Slide deck:** [View the slides](SLIDES_LINK_HERE)
+**Slide deck:** [View the slides (PDF)](media/slides.pdf)
 
 A text-based Python program that deals 5-card poker hands from a shuffled
 52-card deck, identifies each hand's rank, tracks chips and statistics across
