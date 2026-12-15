@@ -1,0 +1,256 @@
+1
+00:00:00,400 --> 00:00:05,720
+Hi, I'm Boston Deevech, and this is my final project, the Poker Hand Simulator.
+
+2
+00:00:05,870 --> 00:00:07,810
+It's a text-based Python game.
+
+3
+00:00:07,960 --> 00:00:13,780
+It deals 5-card hands from a shuffled 52-card deck and works out what each hand is.
+
+4
+00:00:13,930 --> 00:00:18,870
+It lets you bet chips on it, keeps stats, and has a simulation mode.
+
+5
+00:00:19,020 --> 00:00:21,400
+It keeps running until you quit.
+
+6
+00:00:22,350 --> 00:00:24,270
+Let me show you how it works.
+
+7
+00:00:25,220 --> 00:00:29,000
+First it asks for my name, which is stored as a string.
+
+8
+00:00:29,150 --> 00:00:31,930
+My chip count starts at 100, which is a number.
+
+9
+00:00:32,980 --> 00:00:34,820
+If I type something that isn't a number,
+
+10
+00:00:34,970 --> 00:00:37,370
+the while loop catches it and asks again,
+
+11
+00:00:37,520 --> 00:00:39,980
+so bad input never crashes the program.
+
+12
+00:00:41,030 --> 00:00:42,390
+Now it deals.
+
+13
+00:00:42,540 --> 00:00:49,120
+The deck is a list built from two tuples, suits and ranks, with nested for loops.
+
+14
+00:00:49,270 --> 00:00:53,870
+It's shuffled with random.shuffle, and my hand is the first five cards.
+
+15
+00:00:54,020 --> 00:00:57,500
+To rank the hand, I count ranks and suits in dictionaries.
+
+16
+00:00:57,650 --> 00:01:05,200
+Then an if / elif / else chain checks from straight flush down to high card.
+
+17
+00:01:05,350 --> 00:01:09,830
+The payout comes from a dictionary, and my chips go up or down.
+
+18
+00:01:10,880 --> 00:01:14,500
+I'll deal two more hands. I lose one and win one.
+
+19
+00:01:16,560 --> 00:01:20,240
+The stats screen shows my chips and my win percentage,
+
+20
+00:01:20,390 --> 00:01:23,630
+how many of each hand I've had, from a dictionary,
+
+21
+00:01:23,780 --> 00:01:27,040
+and my last few hands, from a history list.
+
+22
+00:01:28,090 --> 00:01:30,590
+Simulation mode deals a hundred thousand hands.
+
+23
+00:01:33,190 --> 00:01:40,050
+A pair comes up about 42 percent of the time, and high card about half the time.
+
+24
+00:01:40,200 --> 00:01:44,620
+That matches real poker odds, so it's a good check that the ranking logic is right.
+
+25
+00:01:45,670 --> 00:01:48,430
+This mode keeps dealing until it gets the hand I pick.
+
+26
+00:01:51,350 --> 00:01:57,880
+A straight flush is rare. This one took 62,294 hands.
+
+27
+00:01:58,930 --> 00:02:02,450
+Choosing quit sets the active flag to False, which ends the main while loop,
+
+28
+00:02:02,600 --> 00:02:05,100
+and the program says goodbye with my final chip count.
+
+29
+00:02:06,150 --> 00:02:07,750
+Two things worked really well.
+
+30
+00:02:07,900 --> 00:02:09,740
+First, using dictionaries for counting.
+
+31
+00:02:09,890 --> 00:02:13,610
+Once I counted how many times each rank and suit appears,
+
+32
+00:02:13,760 --> 00:02:16,520
+every hand check became one short comparison.
+
+33
+00:02:16,670 --> 00:02:21,100
+A flush is just one suit in the dictionary, and a full house is counts of three and two.
+
+34
+00:02:21,250 --> 00:02:23,590
+That made adding hands later really quick.
+
+35
+00:02:23,740 --> 00:02:28,100
+Second, keeping each commit small, with the program still running after every one.
+
+36
+00:02:28,250 --> 00:02:31,930
+When something broke, I knew it was in the last little change,
+
+37
+00:02:32,080 --> 00:02:34,300
+so finding the bug took minutes, not hours.
+
+38
+00:02:35,250 --> 00:02:37,900
+Two things slowed me down. The first was scope.
+
+39
+00:02:38,050 --> 00:02:40,910
+My first version used functions and a separate test file,
+
+40
+00:02:41,060 --> 00:02:44,200
+which go beyond Chapters 1 to 7.
+
+41
+00:02:44,350 --> 00:02:47,450
+I had to rebuild it as one simple script that sticks to the course material.
+
+42
+00:02:47,600 --> 00:02:49,720
+That cost me time I could have spent on the features.
+
+43
+00:02:49,870 --> 00:02:53,050
+The second was a logic roadblock with the if / elif order.
+
+44
+00:02:53,200 --> 00:02:57,800
+A full house kept being called three of a kind, because that check ran first.
+
+45
+00:02:57,950 --> 00:03:04,190
+I also missed the ace-low straight, A-2-3-4-5, because the ace is normally worth 14.
+
+46
+00:03:04,340 --> 00:03:08,060
+I fixed both by ordering the checks from best hand to worst
+
+47
+00:03:08,210 --> 00:03:10,570
+and checking the ace-low case on its own.
+
+48
+00:03:11,520 --> 00:03:14,980
+One change I had to manage mid-project was adding simulation mode.
+
+49
+00:03:15,130 --> 00:03:18,890
+It needed the same deal-and-rank code as a normal hand.
+
+50
+00:03:19,040 --> 00:03:24,000
+The easy option was to copy that code, but then I'd have three copies to keep in sync.
+
+51
+00:03:24,150 --> 00:03:26,970
+The risk was reworking code that already worked.
+
+52
+00:03:27,120 --> 00:03:31,750
+I put all of it into one shared dealing loop, controlled by a mode variable:
+
+53
+00:03:31,900 --> 00:03:33,560
+play, count or until.
+
+54
+00:03:33,710 --> 00:03:37,730
+I made that one change, then tested every menu option before committing.
+
+55
+00:03:37,880 --> 00:03:41,220
+That loop is also exactly what I'll turn into functions in the next assignment.
+
+56
+00:03:42,170 --> 00:03:44,010
+Two lessons I'll use on every project.
+
+57
+00:03:44,160 --> 00:03:46,300
+One: read the requirements before writing any code,
+
+58
+00:03:46,450 --> 00:03:50,270
+and build the simplest version that fully meets them.
+
+59
+00:03:50,420 --> 00:03:52,260
+That would have saved me a full rebuild.
+
+60
+00:03:52,410 --> 00:03:55,350
+Two: write down the tricky cases before writing the logic.
+
+61
+00:03:55,500 --> 00:03:58,080
+For me that was the full house and the ace-low straight.
+
+62
+00:03:58,230 --> 00:04:00,690
+List them first, then test them after every commit,
+
+63
+00:04:00,840 --> 00:04:02,880
+so bugs show up right away instead of at the end.
+
+64
+00:04:03,030 --> 00:04:04,330
+Thanks for watching!
+
